@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>페달 장착 방법 안내 | qualisports</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      background-color: #fff;
+      border-bottom: 3px solid #00aaaa;
+      padding: 28px 40px 20px;
+      text-align: center;
+    }
+
+    header .brand {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    header .brand span.quali {
+      color: #333;
+    }
+
+    header .brand span.sports {
+      color: #00aaaa;
+    }
+
+    header .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: #111;
+    }
+
+    /* ── 본문 컨테이너 ── */
+    main {
+      max-width: 860px;
+      margin: 36px auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── 섹션 공통 카드 ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+      border-left: 4px solid #00aaaa;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* ── 준비물 ── */
+    .tools-grid {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 130px;
+    }
+
+    .tool-icon {
+      width: 90px;
+      height: 90px;
+      background: #f0f8f8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+
+    .tool-name {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      color: #333;
+    }
+
+    .tool-note {
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+    }
+
+    /* ── 주의사항 ── */
+    .caution-box {
+      background: #fff8e1;
+      border: 1.5px solid #ffc107;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .caution-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .caution-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .caution-box li {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .caution-box li strong {
+      color: #e65100;
+    }
+
+    /* ── 방향 뱃지 ── */
+    .direction-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+
+    .badge-cw {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .badge-ccw {
+      background: #fce4ec;
+      color: #c62828;
+    }
+
+    /* ── 장착 단계 ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafafa;
+      transition: box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 4px 14px rgba(0, 170, 170, 0.18);
+    }
+
+    .step-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+    }
+
+.step-body {
+      padding: 14px 16px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: #00aaaa;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-body p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #333;
+    }
+
+    .step-body p strong {
+      color: #00aaaa;
+    }
+
+    .step-body p em {
+      font-style: normal;
+      color: #c62828;
+      font-weight: 700;
+    }
+
+    /* ── 탭 (오른쪽 / 왼쪽 전환) ── */
+    .tab-bar {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #aaa;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn.active {
+      color: #00aaaa;
+      border-bottom-color: #00aaaa;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ── 반응형 ── */
+    @media (max-width: 600px) {
+      header {
+        padding: 20px 16px 16px;
+      }
+
+      header h1 {
+        font-size: 20px;
+      }
+
+      .card {
+        padding: 20px 16px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── 헤더 ── -->
+  <header>
+    <p class="subtitle">퀄리스포츠 전기자전거를 선택해 주셔서 감사합니다</p>
+    <div class="brand">
+      <span class="quali">quali</span><span class="sports">sports</span>
+    </div>
+    <h1>페달 장착 방법 안내</h1>
+  </header>
+
+  <main>
+
+    <!-- ── 준비물 ── -->
+    <section class="card">
+      <h2 class="section-title">준비물</h2>
+      <div class="tools-grid">
+        <div class="tool-item">
+          <div class="tool-icon">🔧</div>
+          <span class="tool-name">15MM 스패너</span>
+          <span class="tool-note">(공구 파우치에 들어있습니다)</span>
+        </div>
+        <div class="tool-item">
+          <div class="tool-icon">⚙️</div>
+          <span class="tool-name">페달</span>
+          <span class="tool-note">(좌·우 한 쌍)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 주의사항 ── -->
+    <section class="card">
+      <h2 class="section-title">주의사항</h2>
+      <div class="caution-box">
+        <span class="caution-icon">⚠️</span>
+        <ul>
+          <li>
+            자전거 페달은 <strong>좌/우 방향에 따라 조이는 방향이 다릅니다.</strong>
+            (<span class="direction-badge badge-ccw">좌 : 반시계방향</span>
+             <span class="direction-badge badge-cw">우 : 시계방향</span>)
+          </li>
+          <li>반드시 올바른 방향을 확인하고 장착하십시오.</li>
+          <li>페달 축 안쪽에 표기된 <strong>L / R (좌/우)</strong>로 페달의 방향을 확인하실 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 페달 장착 단계 (탭) ── -->
+    <section class="card">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('right', this)">오른쪽 페달 장착</button>
+        <button class="tab-btn" onclick="switchTab('left', this)">왼쪽 페달 장착</button>
+      </div>
+
+      <!-- 오른쪽 -->
+      <div id="tab-right" class="tab-panel active">
+        <div class="steps-grid">
+          <div class="step-card">
+            <img class="step-image" src="images/steps/right_step1.jpg" alt="오른쪽 페달 장착 위치 확인" />
+            <div class="step-body">
+              <div class="step-number">1</div>
+              <p>오른쪽 페달의 <strong>장착할 위치</strong>를 확인합니다.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img class="step-image" src="images/steps/right_step2.jpg" alt="손으로 시계방향으로 조이기" />
+            <div class="step-body">
+              <div class="step-number">2</div>
+              <p>구멍에 맞추고 손으로 <strong><em>시계방향</em></strong>으로 조여줍니다.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img class="step-image" src="images/steps/right_step3.jpg" alt="스패너로 강하게 고정" />
+            <div class="step-body">
+              <div class="step-number">3</div>
+              <p>손으로 조일 수 있는 만큼 조인 후 <strong>스패너로 강하게 고정</strong>합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 왼쪽 -->
+      <div id="tab-left" class="tab-panel">
+        <div class="steps-grid">
+          <div class="step-card">
+            <img class="step-image" src="images/steps/left_step1.jpg" alt="왼쪽 페달 장착 위치 확인" />
+            <div class="step-body">
+              <div class="step-number">1</div>
+              <p>왼쪽 페달의 <strong>장착할 위치</strong>를 확인합니다.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img class="step-image" src="images/steps/left_step2.jpg" alt="손으로 반시계방향으로 조이기" />
+            <div class="step-body">
+              <div class="step-number">2</div>
+              <p>구멍에 맞추고 손으로 <strong><em>반시계방향</em></strong>으로 조여줍니다.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img class="step-image" src="images/steps/left_step3.jpg" alt="스패너로 강하게 고정" />
+            <div class="step-body">
+              <div class="step-number">3</div>
+              <p>손으로 조일 수 있는 만큼 조인 후 <strong>스패너로 강하게 고정</strong>합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function switchTab(side, btn) {
+      // 탭 버튼 활성화
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // 패널 전환
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + side).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
